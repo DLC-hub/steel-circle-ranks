@@ -134,6 +134,10 @@ const insigniaByRank={
   "Паладин-генерал":"rank-images/paladin-general.png",
   "Старейшина":"rank-images/elder.png"
 };
+// Invalidate cached opaque badges from the previous release.
+for (const rank of Object.keys(insigniaByRank)) {
+  insigniaByRank[rank] += '?v=beb8660';
+}
 const divisionsEl=document.querySelector('#divisions');
 const ranksEl=document.querySelector('#ranks');
 let selectedDivision='Армия';
