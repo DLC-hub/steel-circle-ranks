@@ -40,8 +40,10 @@ h3{margin:3px 0 0;color:var(--text);font-size:20px;font-weight:600}
 .field-note p{margin:8px 0 0;color:#e0d5d1}
 .empty-note{margin:16px 0 0;color:var(--muted);font-style:italic}
 footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--border)}
-.elite-note{padding:14px 16px;border-left:3px solid var(--accent-strong);background:#241c1d;color:#d7c9c4;font-size:14px}
-.elite-note b{color:#e0aaa0}
+.division-note{padding:14px 16px;border-left:3px solid var(--accent-strong);background:#241c1d;color:#d7c9c4;font-size:14px}
+.division-note:not([hidden]){display:flex;align-items:flex-start;gap:12px}
+.division-note b,.division-icon{color:#e0aaa0}
+.division-icon{flex:none;width:40px;text-align:center;font-size:26px;line-height:40px}
 @media(max-width:600px){header{padding:28px 18px}main{width:min(100% - 28px,1000px);padding-top:22px}.commander{padding:17px}.rankline{padding:12px}.division-tabs button{flex:1 1 auto}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
 </style>
@@ -72,7 +74,18 @@ footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--border)}
     </section>
   </section>
   <footer>
-    <div class="elite-note"><b>Паладины — элитные войска.</b> Они оснащены лучшей силовой бронёй и вооружением. Паладины могут собирать ударные отряды из нижестоящих рангов, кроме рыцаря-командора.</div>
+    <div class="division-note" data-division="Армия">
+      <img class="division-icon" src="steel_circle_logo.png" alt="">
+      <div>Основной костяк боевой мощи Братства, чьи силы применимы только в схватках.<br>Ими командует: <b>Паладин-Генерал.</b></div>
+    </div>
+    <div class="division-note" data-division="Разведкорпус" hidden>
+      <span class="division-icon" aria-hidden="true">𓆩𓆪</span>
+      <div><b>Разведотделение</b> занимается сбором информации о Пустоши и её обитателях.<br>Ими командует: <b>Рыцарь-Командор Разведкорпуса.</b></div>
+    </div>
+    <div class="division-note" data-division="Инженеры" hidden>
+      <span class="division-icon" aria-hidden="true">⚙︎</span>
+      <div><b>Инженерный корпус</b> — хранители знаний, занимающиеся изучением и воспроизводством довоенных и послевоенных технологий.<br>Ими командует: <b>Главный Проктор.</b></div>
+    </div>
   </footer>
 </main>
 <script>
@@ -166,6 +179,9 @@ function makeTab(label,selected,onSelect){
 }
 
 function render(){
+  document.querySelectorAll('.division-note').forEach(note=>{
+    note.hidden=note.dataset.division!==selectedDivision;
+  });
   divisionsEl.replaceChildren();
   Object.keys(divisions).forEach(name=>{
     divisionsEl.append(makeTab(name,name===selectedDivision,()=>{
