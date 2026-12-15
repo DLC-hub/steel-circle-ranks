@@ -64,7 +64,7 @@ footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--border)}
     <div class="rank-tabs" id="ranks" role="tablist" aria-label="Командирские звания"></div>
     <section class="commander" aria-live="polite" aria-atomic="true">
       <div class="commander-title">
-        <img class="commander-insignia" src="steel_circle_logo.png" alt="Эмблема Круга Стали">
+        <img class="commander-insignia" id="commander-insignia" src="steel_circle_logo.png" alt="Эмблема Круга Стали">
         <div><div class="eyebrow" id="commander-role">Командир подразделения</div><h3 id="commander"></h3></div>
       </div>
       <div id="rankinfo"></div>
@@ -204,6 +204,10 @@ function render(){
 
   const commander=ranks[selectedRank];
   document.querySelector('#commander').textContent=commander;
+  const commanderInsignia=document.querySelector('#commander-insignia');
+  const commanderAsset=document.getElementById(insigniaByRank[commander]);
+  commanderInsignia.src=commanderAsset?.src??'steel_circle_logo.png';
+  commanderInsignia.alt=commanderAsset?'Знак различия звания':'Эмблема Круга Стали';
   document.querySelector('#commander-role').textContent=roleLabels[commander]??'Командир подразделения';
   const info=document.querySelector('#rankinfo');
   const subordinateList=document.querySelector('#subordinates');
