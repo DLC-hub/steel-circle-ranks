@@ -10,8 +10,17 @@
 :root{color-scheme:dark;--bg:#171314;--surface:#211a1b;--surface-raised:#292122;--border:#493435;--text:#eee7e3;--muted:#b9aaa6;--accent:#bd827c;--accent-strong:#941c20;--line:#785052}
 *{box-sizing:border-box}
 body{min-width:320px;margin:0;background:var(--bg);color:var(--text);font:16px/1.55 Georgia,"Times New Roman",serif}
-body:before{position:fixed;inset:0;z-index:-1;background:url("steel-circle-airship.webp") center 50%/min(98vw,116vh,1060px) auto no-repeat;opacity:.34;content:"";pointer-events:none}
-header{padding:34px 20px 30px;border-bottom:1px solid var(--border);background:linear-gradient(#1c171780,#1c171740);text-align:center}
+body:before{
+  position:fixed;inset:0;z-index:-1;content:"";pointer-events:none;
+  background:
+    linear-gradient(180deg,#100d1640,transparent 32%,#130e1266),
+    radial-gradient(ellipse at center,#140e13a8 0%,#140e137a 48%,#140e134d 100%),
+    url("steel-circle-sky.webp") 48% center/cover no-repeat;
+}
+header{padding:34px 20px 30px;border-bottom:1px solid #dbada32e;background:linear-gradient(#1c17173d,#160f144d);text-align:center}
+header,h2,.intro{text-shadow:0 2px 5px #0b080bd9}
+header .eyebrow{color:#e4a69a}
+header p,.intro{color:#e0d5d1}
 .eyebrow{color:var(--accent);font:700 11px/1.4 Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
 h1{margin:10px 0 5px;font-size:clamp(30px,5vw,46px);font-weight:600;letter-spacing:.015em}
 header p{max-width:680px;margin:8px auto 0;color:var(--muted)}
