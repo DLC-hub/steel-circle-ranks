@@ -64,7 +64,7 @@ footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--border)}
     <div class="rank-tabs" id="ranks" role="tablist" aria-label="Командирские звания"></div>
     <section class="commander" aria-live="polite" aria-atomic="true">
       <div class="commander-title">
-        <img class="commander-insignia" id="commander-insignia" src="rank-images/elder.png" alt="Эмблема Круга Стали">
+        <img class="commander-insignia" id="commander-insignia" alt="">
         <div><div class="eyebrow" id="commander-role">Командир подразделения</div><h3 id="commander"></h3></div>
       </div>
       <div id="rankinfo"></div>
@@ -106,7 +106,7 @@ const roleLabels={
   "Паладин-Командор Разведкорпуса":"Начальник Разведкорпуса"
 };
 const insigniaByRank={
-  "Послушник":"rank-images/junior-knight.png",
+  "Послушник":"rank-images/initiate.png",
   "Младший рыцарь":"rank-images/junior-knight.png",
   "Младший рыцарь-разведчик":"rank-images/junior-knight.png",
   "Младший рыцарь I класса":"rank-images/junior-knight-first.png",
@@ -126,11 +126,11 @@ const insigniaByRank={
   "Рыцарь — капитан-разведчик":"rank-images/knight-captain.png",
   "Старший проктор":"rank-images/knight-captain.png",
   "Рыцарь — командор":"rank-images/knight-commander.png",
-  "Паладин-Командор Разведкорпуса":"rank-images/knight-commander-plus.png",
-  "Главный проктор":"rank-images/knight-commander-plus.png",
+  "Паладин-Командор Разведкорпуса":"rank-images/knight-commander.png",
+  "Главный проктор":"rank-images/knight-commander.png",
   "Паладин":"rank-images/paladin.png",
-  "Звёздный паладин":"rank-images/paladin-general.png",
-  "Лорд-паладин":"rank-images/paladin-general.png",
+  "Звёздный паладин":"rank-images/star-paladin.png",
+  "Лорд-паладин":"rank-images/lord-paladin.png",
   "Паладин-генерал":"rank-images/paladin-general.png",
   "Старейшина":"rank-images/elder.png"
 };
@@ -156,7 +156,7 @@ function makeTab(label,selected,onSelect){
   button.type='button';
   button.role='tab';
   button.setAttribute('aria-selected',String(selected));
-  button.textContent=label;
+  appendRank(button,label);
   button.addEventListener('click',onSelect);
   return button;
 }
