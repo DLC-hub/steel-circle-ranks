@@ -8,6 +8,9 @@ export default defineConfig({
       input: {
         index: 'rank_structure.html',
       },
+      output: {
+        entryFileNames: 'index.html',
+      },
     },
   },
 });
