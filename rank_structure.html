@@ -29,7 +29,7 @@ button:focus-visible,summary:focus-visible{outline:2px solid #e1aba0;outline-off
 .rank-tabs{padding-bottom:2px}
 .commander{margin-top:15px;padding:22px;border:1px solid var(--border);border-radius:3px;background:linear-gradient(135deg,#241c1df5,#1b1718f5);box-shadow:0 8px 24px #0003}
 .commander-title{display:flex;align-items:center;gap:15px;padding-bottom:15px;border-bottom:1px solid var(--border)}
-.insignia{display:grid;width:42px;height:42px;flex:none;place-items:center;border:1px solid var(--accent);border-radius:50%;color:var(--accent);font:600 18px Georgia,serif}.rank-insignia{width:32px;height:32px;object-fit:contain;vertical-align:middle;margin-right:5px}.commander-insignia{width:58px;height:58px;object-fit:contain;flex:none}
+.insignia{display:grid;width:42px;height:42px;flex:none;place-items:center;border:1px solid var(--accent);border-radius:50%;color:var(--accent);font:600 18px Georgia,serif}.rank-insignia{width:32px;height:32px;object-fit:contain;vertical-align:middle;margin-right:5px;mix-blend-mode:screen}.commander-insignia{width:58px;height:58px;object-fit:contain;flex:none;mix-blend-mode:screen}
 h3{margin:3px 0 0;color:var(--text);font-size:20px;font-weight:600}
 .subordinates{display:grid;gap:7px;margin:16px 0 0;padding:0;list-style:none;counter-reset:chain}
 .subordinates li{position:relative;min-height:42px;padding:9px 12px 9px 44px;border:1px solid #3e3031;border-left:2px solid var(--line);border-radius:2px;background:#292223;counter-increment:chain}
@@ -64,7 +64,7 @@ footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--border)}
     <div class="rank-tabs" id="ranks" role="tablist" aria-label="Командирские звания"></div>
     <section class="commander" aria-live="polite" aria-atomic="true">
       <div class="commander-title">
-        <img class="commander-insignia" id="commander-insignia" src="steel_circle_logo.png" alt="Эмблема Круга Стали">
+        <img class="commander-insignia" id="commander-insignia" src="rank-images/elder.png" alt="Эмблема Круга Стали">
         <div><div class="eyebrow" id="commander-role">Командир подразделения</div><h3 id="commander"></h3></div>
       </div>
       <div id="rankinfo"></div>
@@ -75,21 +75,6 @@ footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--border)}
     <div class="elite-note"><b>Паладины — элитные войска.</b> Они оснащены лучшей силовой бронёй и вооружением. Паладины могут собирать ударные отряды из нижестоящих рангов, кроме рыцаря-командора.</div>
   </footer>
 </main>
-<div hidden>
-  <img id="insignia-initiates.svg" src="insignia-initiates.svg" alt="">
-  <img id="insignia-junior-knight.svg" src="insignia-junior-knight.svg" alt="">
-  <img id="insignia-junior-knight-first.svg" src="insignia-junior-knight-first.svg" alt="">
-  <img id="insignia-knight-corporal.svg" src="insignia-knight-corporal.svg" alt="">
-  <img id="insignia-knight-sergeant.svg" src="insignia-knight-sergeant.svg" alt="">
-  <img id="insignia-knight-lieutenant.svg" src="insignia-knight-lieutenant.svg" alt="">
-  <img id="insignia-knight-captain.svg" src="insignia-knight-captain.svg" alt="">
-  <img id="insignia-knight-commander.svg" src="insignia-knight-commander.svg" alt="">
-  <img id="insignia-paladin.svg" src="insignia-paladin.svg" alt="">
-  <img id="insignia-star-paladin.svg" src="insignia-star-paladin.svg" alt="">
-  <img id="insignia-lord-paladin.svg" src="insignia-lord-paladin.svg" alt="">
-  <img id="insignia-paladin-general.svg" src="insignia-paladin-general.svg" alt="">
-  <img id="insignia-elder.svg" src="insignia-elder.svg" alt="">
-</div>
 <script>
 const divisions={
   "Армия":["Послушник","Младший рыцарь","Младший рыцарь I класса","Рыцарь — капрал","Рыцарь — сержант","Рыцарь — лейтенант","Рыцарь — капитан","Рыцарь — командор","Паладин","Звёздный паладин","Лорд-паладин","Паладин-генерал","Старейшина"],
@@ -121,33 +106,33 @@ const roleLabels={
   "Паладин-Командор Разведкорпуса":"Начальник Разведкорпуса"
 };
 const insigniaByRank={
-  "Послушник":"insignia-initiates.svg",
-  "Младший рыцарь":"insignia-junior-knight.svg",
-  "Младший рыцарь-разведчик":"insignia-junior-knight.svg",
-  "Младший рыцарь I класса":"insignia-junior-knight-first.svg",
-  "Младший рыцарь I класса-разведчик":"insignia-junior-knight-first.svg",
-  "Писец":"insignia-junior-knight.svg",
-  "Скриптер I класса":"insignia-junior-knight-first.svg",
-  "Рыцарь — капрал":"insignia-knight-corporal.svg",
-  "Рыцарь — капрал-разведчик":"insignia-knight-corporal.svg",
-  "Старший скриптер":"insignia-knight-corporal.svg",
-  "Рыцарь — сержант":"insignia-knight-sergeant.svg",
-  "Рыцарь — сержант-разведчик":"insignia-knight-sergeant.svg",
-  "Младший проктор":"insignia-knight-sergeant.svg",
-  "Рыцарь — лейтенант":"insignia-knight-lieutenant.svg",
-  "Рыцарь — лейтенант-разведчик":"insignia-knight-lieutenant.svg",
-  "Проктор":"insignia-knight-lieutenant.svg",
-  "Рыцарь — капитан":"insignia-knight-captain.svg",
-  "Рыцарь — капитан-разведчик":"insignia-knight-captain.svg",
-  "Старший проктор":"insignia-knight-captain.svg",
-  "Рыцарь — командор":"insignia-knight-commander.svg",
-  "Паладин-Командор Разведкорпуса":"insignia-knight-commander.svg",
-  "Главный проктор":"insignia-knight-commander.svg",
-  "Паладин":"insignia-paladin.svg",
-  "Звёздный паладин":"insignia-star-paladin.svg",
-  "Лорд-паладин":"insignia-lord-paladin.svg",
-  "Паладин-генерал":"insignia-paladin-general.svg",
-  "Старейшина":"insignia-elder.svg"
+  "Послушник":"rank-images/junior-knight.png",
+  "Младший рыцарь":"rank-images/junior-knight.png",
+  "Младший рыцарь-разведчик":"rank-images/junior-knight.png",
+  "Младший рыцарь I класса":"rank-images/junior-knight-first.png",
+  "Младший рыцарь I класса-разведчик":"rank-images/junior-knight-first.png",
+  "Писец":"rank-images/junior-knight.png",
+  "Скриптер I класса":"rank-images/junior-knight-first.png",
+  "Рыцарь — капрал":"rank-images/knight-corporal.png",
+  "Рыцарь — капрал-разведчик":"rank-images/knight-corporal.png",
+  "Старший скриптер":"rank-images/knight-corporal.png",
+  "Рыцарь — сержант":"rank-images/knight-sergeant.png",
+  "Рыцарь — сержант-разведчик":"rank-images/knight-sergeant.png",
+  "Младший проктор":"rank-images/knight-sergeant.png",
+  "Рыцарь — лейтенант":"rank-images/knight-lieutenant.png",
+  "Рыцарь — лейтенант-разведчик":"rank-images/knight-lieutenant.png",
+  "Проктор":"rank-images/knight-lieutenant.png",
+  "Рыцарь — капитан":"rank-images/knight-captain.png",
+  "Рыцарь — капитан-разведчик":"rank-images/knight-captain.png",
+  "Старший проктор":"rank-images/knight-captain.png",
+  "Рыцарь — командор":"rank-images/knight-commander.png",
+  "Паладин-Командор Разведкорпуса":"rank-images/knight-commander-plus.png",
+  "Главный проктор":"rank-images/knight-commander-plus.png",
+  "Паладин":"rank-images/paladin.png",
+  "Звёздный паладин":"rank-images/paladin-general.png",
+  "Лорд-паладин":"rank-images/paladin-general.png",
+  "Паладин-генерал":"rank-images/paladin-general.png",
+  "Старейшина":"rank-images/elder.png"
 };
 const divisionsEl=document.querySelector('#divisions');
 const ranksEl=document.querySelector('#ranks');
@@ -155,10 +140,10 @@ let selectedDivision='Армия';
 let selectedRank=4;
 
 function appendRank(container, rank){
-  const asset = document.getElementById(insigniaByRank[rank]);
-  if (asset) {
-    const image = new Image();
-    image.src = asset.src;
+    const asset = insigniaByRank[rank];
+    if (asset) {
+      const image = new Image();
+      image.src = asset;
     image.className = 'rank-insignia';
     image.alt = '';
     container.append(image);
@@ -205,8 +190,8 @@ function render(){
   const commander=ranks[selectedRank];
   document.querySelector('#commander').textContent=commander;
   const commanderInsignia=document.querySelector('#commander-insignia');
-  const commanderAsset=document.getElementById(insigniaByRank[commander]);
-  commanderInsignia.src=commanderAsset?.src??'steel_circle_logo.png';
+  const commanderAsset=insigniaByRank[commander];
+  commanderInsignia.src=commanderAsset??'steel_circle_logo.png';
   commanderInsignia.alt=commanderAsset?'Знак различия звания':'Эмблема Круга Стали';
   document.querySelector('#commander-role').textContent=roleLabels[commander]??'Командир подразделения';
   const info=document.querySelector('#rankinfo');

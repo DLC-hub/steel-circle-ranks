@@ -5,7 +5,10 @@ export default defineConfig({
   base: './',
   build: {
     rollupOptions: {
-      input: 'index.html',
+      input: {
+        index: 'index.html',
+        ranks: 'w/index.html',
+      },
     },
   },
 });
