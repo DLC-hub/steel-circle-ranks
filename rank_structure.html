@@ -64,7 +64,7 @@ footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--border)}
     <div class="rank-tabs" id="ranks" role="tablist" aria-label="Командирские звания"></div>
     <section class="commander" aria-live="polite" aria-atomic="true">
       <div class="commander-title">
-        <img class="commander-insignia" id="commander-insignia" alt="Знак различия звания">
+        <img class="commander-insignia" src="steel_circle_logo.png" alt="Эмблема Круга Стали">
         <div><div class="eyebrow" id="commander-role">Командир подразделения</div><h3 id="commander"></h3></div>
       </div>
       <div id="rankinfo"></div>
@@ -75,6 +75,12 @@ footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--border)}
     <div class="elite-note"><b>Паладины — элитные войска.</b> Они оснащены лучшей силовой бронёй и вооружением. Паладины могут собирать ударные отряды из нижестоящих рангов, кроме рыцаря-командора.</div>
   </footer>
 </main>
+<div hidden>
+  <img id="insignia-initiates.svg" src="insignia-initiates.svg" alt="">
+  <img id="insignia-junior-knight.svg" src="insignia-junior-knight.svg" alt="">
+  <img id="insignia-junior-knight-first.svg" src="insignia-junior-knight-first.svg" alt="">
+  <img id="insignia-knight-corporal.svg" src="insignia-knight-corporal.svg" alt="">
+</div>
 <script>
 const divisions={
   "Армия":["Послушник","Младший рыцарь","Младший рыцарь I класса","Рыцарь — капрал","Рыцарь — сержант","Рыцарь — лейтенант","Рыцарь — капитан","Рыцарь — командор","Паладин","Звёздный паладин","Лорд-паладин","Паладин-генерал","Старейшина"],
@@ -122,6 +128,18 @@ const ranksEl=document.querySelector('#ranks');
 let selectedDivision='Армия';
 let selectedRank=4;
 
+function appendRank(container, rank){
+  const asset = document.getElementById(insigniaByRank[rank]);
+  if (asset) {
+    const image = new Image();
+    image.src = asset.src;
+    image.className = 'rank-insignia';
+    image.alt = '';
+    container.append(image);
+  }
+  container.append(document.createTextNode(rank));
+}
+
 function makeTab(label,selected,onSelect){
   const button=document.createElement('button');
   button.type='button';
@@ -148,9 +166,8 @@ function render(){
   ranks.forEach((rank,index)=>{
     if(index){const separator=document.createElement('b');separator.setAttribute('aria-hidden','true');separator.textContent='›';rankline.append(separator)}
     const item=document.createElement('span');
-    const insignia=insigniaByRank[rank];
-    if(insignia){const image=document.createElement('img');image.className='rank-insignia';image.src=insignia;image.alt='';item.append(image)}
-    item.append(document.createTextNode(rank));rankline.append(item);
+    appendRank(item, rank);
+    rankline.append(item);
   });
 
   ranksEl.replaceChildren();
@@ -161,9 +178,6 @@ function render(){
 
   const commander=ranks[selectedRank];
   document.querySelector('#commander').textContent=commander;
-  const commanderInsignia=document.querySelector('#commander-insignia');
-  commanderInsignia.src=insigniaByRank[commander]??'steel_circle_logo.png';
-  commanderInsignia.alt=insigniaByRank[commander]?'Знак различия звания':'Эмблема Круга Стали';
   document.querySelector('#commander-role').textContent=roleLabels[commander]??'Командир подразделения';
   const info=document.querySelector('#rankinfo');
   const subordinateList=document.querySelector('#subordinates');
@@ -201,7 +215,7 @@ function render(){
 
   subordinateRanks.forEach((rank,index)=>{
     const item=document.createElement('li');
-    item.append(document.createTextNode(rank));
+    appendRank(item, rank);
     const note=command?.notes?.[index]??(commander==='Старейшина'?'Весь состав Круга Стали':selectedRank===4?`Состав взвода · позиция ${index+1}`:'Подчиняется по цепи командования');
     if(note){const detail=document.createElement('small');detail.textContent=note;item.append(detail)}
     subordinateList.append(item);
