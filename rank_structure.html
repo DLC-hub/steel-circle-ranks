@@ -1,40 +1,196 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#171314">
+<meta name="description" content="Звания и структура командования Круга Стали: армия, разведкорпус и инженеры.">
 <title>Звания Круга Стали — цепь командования</title>
 <style>
-:root{color-scheme:dark;--bg:#151112;--panel:#211819;--panel2:#2c1e20;--line:#684143;--text:#eee5e0;--muted:#c3b2ad;--gold:#c79682;--green:#a87872;--maroon:#8f1010}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#48272a 0,transparent 58%),var(--bg);color:var(--text);font:16px/1.55 Georgia,"Times New Roman",serif;position:relative}body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at center,transparent 0 20%,#151112d9 75%),url("steel_circle_logo.png") center 54%/min(68vw,650px) auto no-repeat;opacity:.24;filter:drop-shadow(0 0 30px #8f101055)}header{padding:30px 20px 30px;text-align:center;border-bottom:1px solid var(--line);background:linear-gradient(#171112e8,#171112b8)}.eyebrow{color:var(--gold);letter-spacing:.2em;text-transform:uppercase;font:700 12px Arial,sans-serif}h1{margin:10px 0 4px;font-size:clamp(28px,5vw,46px);letter-spacing:.04em}header p{margin:5px auto;color:var(--muted);max-width:720px}main{max-width:1020px;margin:auto;padding:28px 18px 70px}.seal{color:var(--gold)}h2{font-size:24px;margin:28px 0 8px}.note{color:var(--muted);font-size:14px}.division-tabs,.rank-tabs{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}.division-tabs button,.rank-tabs button{cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--text);padding:11px 15px;font:700 14px Arial,sans-serif;transition:.18s}.division-tabs button:hover,.rank-tabs button:hover{border-color:var(--gold)}button[aria-selected=true]{background:var(--maroon);color:#fff0e9;border-color:#b95050}.rank-tabs button{font-size:13px}.rankline{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:24px 0;padding:18px;background:#211819dd;border:1px solid var(--line)}.rankline span{padding:6px 9px;border:1px solid #56644f;background:#202820;font-size:13px}.rankline b{color:var(--gold)}.commander{border:1px solid var(--line);background:linear-gradient(135deg,#211819f2,#171314f2);padding:24px;margin-top:16px;box-shadow:0 12px 35px #0005}.commander-title{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding-bottom:16px}.insignia{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--gold);color:var(--gold);transform:rotate(45deg);font:700 16px Arial}.insignia span{transform:rotate(-45deg)}h3{margin:0;color:var(--gold)}.subordinates{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:8px}.subordinates li{padding:10px 13px;border-left:3px solid var(--green);background:var(--panel2)}.subordinates li small{display:block;color:var(--muted);font:12px Arial,sans-serif}.field-note{margin:18px 0;padding:15px 18px;border:1px solid var(--gold);background:linear-gradient(120deg,#302b1b,#1a211b)}.field-note summary{cursor:pointer;color:var(--gold);font-weight:bold}.field-note p{margin:8px 0 0}.empty-note{color:var(--muted);font-style:italic;margin-top:18px}.elite-note{margin:18px 0 0;padding:14px 16px;border-left:3px solid var(--gold);background:#292719;color:#e2d8b4}footer{border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:13px}@media(max-width:560px){header{padding-top:30px}.commander{padding:17px}.division-tabs button{flex:1 1 42%}}
+:root{color-scheme:dark;--bg:#171314;--surface:#211a1b;--surface-raised:#292122;--border:#493435;--text:#eee7e3;--muted:#b9aaa6;--accent:#bd827c;--accent-strong:#941c20;--line:#785052}
+*{box-sizing:border-box}
+body{min-width:320px;margin:0;background:var(--bg);color:var(--text);font:16px/1.55 Georgia,"Times New Roman",serif}
+body:before{position:fixed;inset:0;z-index:-1;background:linear-gradient(90deg,#171314e8,#171314cf 50%,#171314e8),url("steel_circle_logo.png") center 48%/min(58vw,590px) auto no-repeat;content:"";pointer-events:none}
+header{padding:34px 20px 30px;border-bottom:1px solid var(--border);background:linear-gradient(#1c1717f2,#1c1717db);text-align:center}
+.eyebrow{color:var(--accent);font:700 11px/1.4 Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+h1{margin:10px 0 5px;font-size:clamp(30px,5vw,46px);font-weight:600;letter-spacing:.015em}
+header p{max-width:680px;margin:8px auto 0;color:var(--muted)}
+main{width:min(100% - 36px,1000px);margin:0 auto;padding:30px 0 64px}
+h2{margin:28px 0 9px;font-size:22px;font-weight:600}
+.intro{margin:0;color:var(--muted);font-size:14px}
+.division-tabs,.rank-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+button{min-height:42px;padding:9px 14px;border:1px solid var(--border);border-radius:3px;background:#201a1b;color:var(--text);font:600 14px Arial,sans-serif;cursor:pointer;transition:background-color .16s,border-color .16s,color .16s}
+button:hover{border-color:var(--accent);background:#302122}
+button[aria-selected=true]{border-color:#a7484d;background:var(--accent-strong);color:#fff}
+button:focus-visible,summary:focus-visible{outline:2px solid #e1aba0;outline-offset:3px}
+.rankline{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:18px;padding:16px;border:1px solid var(--border);background:#201a1beF}
+.rankline span{padding:6px 9px;border:1px solid #483537;border-radius:2px;background:#292122;font-size:13px}
+.rankline b{color:var(--accent);font:400 14px Arial,sans-serif}
+.rank-tabs{padding-bottom:2px}
+.commander{margin-top:15px;padding:22px;border:1px solid var(--border);border-radius:3px;background:linear-gradient(135deg,#241c1df5,#1b1718f5);box-shadow:0 8px 24px #0003}
+.commander-title{display:flex;align-items:center;gap:15px;padding-bottom:15px;border-bottom:1px solid var(--border)}
+.insignia{display:grid;width:42px;height:42px;flex:none;place-items:center;border:1px solid var(--accent);border-radius:50%;color:var(--accent);font:600 18px Georgia,serif}
+h3{margin:3px 0 0;color:var(--text);font-size:20px;font-weight:600}
+.subordinates{display:grid;gap:7px;margin:16px 0 0;padding:0;list-style:none;counter-reset:chain}
+.subordinates li{position:relative;min-height:42px;padding:9px 12px 9px 44px;border:1px solid #3e3031;border-left:2px solid var(--line);border-radius:2px;background:#292223;counter-increment:chain}
+.subordinates li:before{position:absolute;left:13px;color:var(--accent);content:counter(chain,decimal-leading-zero);font:600 12px/1.6 Arial,sans-serif}
+.subordinates li small{display:block;margin-top:2px;color:var(--muted);font:12px/1.4 Arial,sans-serif}
+.field-note{margin-top:16px;padding:13px 15px;border:1px solid #604345;border-left:3px solid var(--accent-strong);border-radius:2px;background:#292021}
+.field-note summary{color:#e0aaa0;font-weight:600;cursor:pointer}
+.field-note p{margin:8px 0 0;color:#e0d5d1}
+.empty-note{margin:16px 0 0;color:var(--muted);font-style:italic}
+footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--border)}
+.elite-note{padding:14px 16px;border-left:3px solid var(--accent-strong);background:#241c1d;color:#d7c9c4;font-size:14px}
+.elite-note b{color:#e0aaa0}
+@media(max-width:600px){header{padding:28px 18px}main{width:min(100% - 28px,1000px);padding-top:22px}.commander{padding:17px}.rankline{padding:12px}.division-tabs button{flex:1 1 auto}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
 <body>
-<header><div class="eyebrow">Круг Стали</div><h1><span class="seal">✦</span> Цепь командования <span class="seal">✦</span></h1><p>Выберите подразделение и звание командира, чтобы увидеть подчинённых и полномочия.</p></header>
-<main><h2>Подразделение</h2><div class="division-tabs" id="divisions" role="tablist" aria-label="Подразделения"></div><div class="rankline" id="rankline" aria-label="Последовательность званий"></div><h2>Командир и подчинённые</h2><p class="note">Нажмите на звание, чтобы раскрыть его карточку командования.</p><div class="rank-tabs" id="ranks" role="tablist" aria-label="Звания командиров"></div><section class="commander" aria-live="polite"><div class="commander-title"><div class="insignia"><span>✦</span></div><div><div class="eyebrow" id="commander-role">Командир подразделения</div><h3 id="commander"></h3></div></div><div id="rankinfo"></div><ul class="subordinates" id="subordinates"></ul></section><footer><div class="elite-note"><b>Паладины — элитные войска</b><br>Они оснащены лучшей силовой бронёй и вооружением. Паладины могут собирать ударные отряды из нижестоящих рангов, кроме рыцаря-командора, и остаются элитными солдатами Круга Стали.</div></footer></main>
+<header>
+  <div class="eyebrow">Круг Стали</div>
+  <h1>Цепь командования</h1>
+  <p>Звания, подчинённость и полномочия подразделений Круга Стали.</p>
+</header>
+<main>
+  <section aria-labelledby="division-heading">
+    <h2 id="division-heading">Подразделение</h2>
+    <div class="division-tabs" id="divisions" role="tablist" aria-label="Подразделения"></div>
+    <div class="rankline" id="rankline" aria-label="Последовательность званий"></div>
+  </section>
+  <section aria-labelledby="command-heading">
+    <h2 id="command-heading">Командование</h2>
+    <p class="intro">Выберите звание, чтобы посмотреть его роль и состав подчинённых.</p>
+    <div class="rank-tabs" id="ranks" role="tablist" aria-label="Командирские звания"></div>
+    <section class="commander" aria-live="polite" aria-atomic="true">
+      <div class="commander-title">
+        <div class="insignia" aria-hidden="true">КС</div>
+        <div><div class="eyebrow" id="commander-role">Командир подразделения</div><h3 id="commander"></h3></div>
+      </div>
+      <div id="rankinfo"></div>
+      <ol class="subordinates" id="subordinates"></ol>
+    </section>
+  </section>
+  <footer>
+    <div class="elite-note"><b>Паладины — элитные войска.</b> Они оснащены лучшей силовой бронёй и вооружением. Паладины могут собирать ударные отряды из нижестоящих рангов, кроме рыцаря-командора.</div>
+  </footer>
+</main>
 <script>
 const divisions={
-"Армия":["Послушник","Младший рыцарь","Младший рыцарь I класса","Рыцарь — капрал","Рыцарь — сержант","Рыцарь — лейтенант","Рыцарь — капитан","Рыцарь — командор","Паладин","Звёздный паладин","Лорд-паладин","Паладин-генерал","Старейшина"],
-"Разведкорпус":["Послушник","Младший рыцарь-разведчик","Младший рыцарь I класса-разведчик","Рыцарь — капрал-разведчик","Рыцарь — сержант-разведчик","Рыцарь — лейтенант-разведчик","Рыцарь — капитан-разведчик","Паладин-Командор Разведкорпуса","Старейшина"],
-"Инженеры":["Послушник","Писец","Скриптер I класса","Старший скриптер","Младший проктор","Проктор","Старший проктор","Главный проктор","Старейшина"]};
-const squad={"Армия":["Рыцарь — капрал","Младший рыцарь I класса","Младший рыцарь","Послушник"],"Разведкорпус":["Рыцарь — капрал-разведчик","Младший рыцарь I класса-разведчик","Младший рыцарь-разведчик","Послушник"],"Инженеры":["Старший скриптер","Скриптер I класса","Писец","Послушник"]};
-const exactArmy={
-4:{ranks:["Рыцарь — капрал","Младший рыцарь I класса","Младший рыцарь","Послушник"],notes:{0:"Может быть заместителем в операциях."}},
-5:{ranks:["Рыцарь — сержант","Рыцарь — капрал","Младший рыцарь I класса","Младший рыцарь","Послушник"],notes:{0:"Может быть заместителем в операциях."}},
-6:{ranks:["Рыцарь — лейтенант","Рыцарь — сержант","Рыцарь — капрал","Младший рыцарь I класса","Младший рыцарь","Послушник"],notes:{0:"Может быть заместителем в операциях."},hint:"Командует целым отделением рыцарей и может организовывать захват точек интереса."},
-7:{ranks:["Рыцарь — капитан","Рыцарь — лейтенант","Рыцарь — сержант","Рыцарь — капрал","Младший рыцарь I класса","Младший рыцарь","Послушник"],notes:{0:"Может быть заместителем в операциях."},hint:"Командует всем рыцарским корпусом Круга Стали. По указу Старейшины или Паладина-генерала может организовывать захват точек интереса, объявлять сбор технологий и командовать всеми рыцарями на рейде."}};
-const rankHints={"Паладин":"Элитный солдат Круга Стали в лучшей силовой броне и с лучшим вооружением. Может собрать ударный отряд из нижестоящих рангов, кроме рыцаря-командора.","Паладин-генерал":"Командует всеми корпусами рыцарей и паладинов, руководит операциями, может объявлять рейды на другие фракции, захват стратегических точек и сбор технологий. Военный советник Круга Стали наряду с Главным проктором и начальником Разведкорпуса.","Паладин-Командор Разведкорпуса":"Начальник всего Разведкорпуса Круга Стали. Является советником по разведке наряду с Паладином-генералом и Главным проктором.","Старейшина":"Руководит всем составом Круга Стали без исключений."};
-const divisionsEl=document.querySelector('#divisions'),ranksEl=document.querySelector('#ranks');let selectedDivision='Армия',selectedRank=4;
-function render(){
- divisionsEl.innerHTML='';Object.keys(divisions).forEach(name=>{const b=document.createElement('button');b.role='tab';b.setAttribute('aria-selected',name===selectedDivision);b.textContent=name;b.onclick=()=>{selectedDivision=name;selectedRank=Math.min(4,divisions[name].length-1);render()};divisionsEl.append(b)});
- const list=divisions[selectedDivision];document.querySelector('#rankline').innerHTML=list.map((rank,i)=>`${i?'<b>›</b>':''}<span>${rank}</span>`).join('');ranksEl.innerHTML='';
- list.forEach((rank,i)=>{if(i<4||rank==='Паладин')return;const b=document.createElement('button');b.role='tab';b.setAttribute('aria-selected',i===selectedRank);b.textContent=rank;b.onclick=()=>{selectedRank=i;render()};ranksEl.append(b)});
- const commander=list[selectedRank];document.querySelector('#commander').textContent=commander;const roleLabels={'Рыцарь — сержант':'Командир отделения','Рыцарь — лейтенант':'Командир взвода','Рыцарь — капитан':'Командир отделения рыцарей','Рыцарь — командор':'Командир рыцарского корпуса'};document.querySelector('#commander-role').textContent=roleLabels[commander]??'Командир подразделения';const info=document.querySelector('#rankinfo');info.innerHTML='';const ul=document.querySelector('#subordinates');ul.innerHTML='';
- if((selectedDivision==='Армия'||selectedDivision==='Инженеры')&&(commander==='Звёздный паладин'||commander==='Лорд-паладин')){const empty=document.createElement('p');empty.className='empty-note';empty.textContent='Вкладка пока оставлена пустой.';info.append(empty);return}
- const exact=selectedDivision==='Армия'?exactArmy[selectedRank]:null;const hint=exact?.hint??rankHints[commander];
- if(hint){const details=document.createElement('details');details.className='field-note';const summary=document.createElement('summary');summary.textContent='Полномочия и роль';const p=document.createElement('p');p.textContent=hint;details.append(summary,p);info.append(details)}
- let ranks=exact?.ranks;if(!ranks&&commander==='Старейшина')ranks=[...new Set(Object.values(divisions).flat())].filter(rank=>rank!=='Старейшина');if(!ranks)ranks=selectedRank===4?squad[selectedDivision]:list.slice(0,selectedRank).reverse();
- ranks.forEach((rank,i)=>{const li=document.createElement('li');li.textContent=rank;const small=document.createElement('small');small.textContent=exact?.notes?.[i]??(commander==='Старейшина'?'Весь состав Круга Стали':selectedRank===4?`Состав взвода · позиция ${i+1}`:'Подчиняется по цепи командования');li.append(small);ul.append(li)});
+  "Армия":["Послушник","Младший рыцарь","Младший рыцарь I класса","Рыцарь — капрал","Рыцарь — сержант","Рыцарь — лейтенант","Рыцарь — капитан","Рыцарь — командор","Паладин","Звёздный паладин","Лорд-паладин","Паладин-генерал","Старейшина"],
+  "Разведкорпус":["Послушник","Младший рыцарь-разведчик","Младший рыцарь I класса-разведчик","Рыцарь — капрал-разведчик","Рыцарь — сержант-разведчик","Рыцарь — лейтенант-разведчик","Рыцарь — капитан-разведчик","Паладин-Командор Разведкорпуса","Старейшина"],
+  "Инженеры":["Послушник","Писец","Скриптер I класса","Старший скриптер","Младший проктор","Проктор","Старший проктор","Главный проктор","Старейшина"]
+};
+const squads={
+  "Армия":["Рыцарь — капрал","Младший рыцарь I класса","Младший рыцарь","Послушник"],
+  "Разведкорпус":["Рыцарь — капрал-разведчик","Младший рыцарь I класса-разведчик","Младший рыцарь-разведчик","Послушник"],
+  "Инженеры":["Старший скриптер","Скриптер I класса","Писец","Послушник"]
+};
+const armyCommand={
+  4:{ranks:["Рыцарь — капрал","Младший рыцарь I класса","Младший рыцарь","Послушник"],notes:{0:"Может быть заместителем в операциях."}},
+  5:{ranks:["Рыцарь — сержант","Рыцарь — капрал","Младший рыцарь I класса","Младший рыцарь","Послушник"],notes:{0:"Может быть заместителем в операциях."}},
+  6:{ranks:["Рыцарь — лейтенант","Рыцарь — сержант","Рыцарь — капрал","Младший рыцарь I класса","Младший рыцарь","Послушник"],notes:{0:"Может быть заместителем в операциях."},hint:"Командует целым отделением рыцарей и может организовывать захват точек интереса."},
+  7:{ranks:["Рыцарь — капитан","Рыцарь — лейтенант","Рыцарь — сержант","Рыцарь — капрал","Младший рыцарь I класса","Младший рыцарь","Послушник"],notes:{0:"Может быть заместителем в операциях."},hint:"Командует всем рыцарским корпусом Круга Стали. По указу Старейшины или Паладина-генерала может организовывать захват точек интереса, объявлять сбор технологий и командовать всеми рыцарями на рейде."}
+};
+const rankHints={
+  "Паладин":"Элитный солдат Круга Стали в лучшей силовой броне и с лучшим вооружением. Может собрать ударный отряд из нижестоящих рангов, кроме рыцаря-командора.",
+  "Паладин-генерал":"Командует всеми корпусами рыцарей и паладинов, руководит операциями, может объявлять рейды на другие фракции, захват стратегических точек и сбор технологий. Военный советник Круга Стали наряду с Главным проктором и начальником Разведкорпуса.",
+  "Паладин-Командор Разведкорпуса":"Начальник всего Разведкорпуса Круга Стали. Является советником по разведке наряду с Паладином-генералом и Главным проктором.",
+  "Старейшина":"Руководит всем составом Круга Стали без исключений."
+};
+const roleLabels={
+  "Рыцарь — сержант":"Командир отделения",
+  "Рыцарь — лейтенант":"Командир взвода",
+  "Рыцарь — капитан":"Командир отделения рыцарей",
+  "Рыцарь — командор":"Командир рыцарского корпуса",
+  "Паладин-Командор Разведкорпуса":"Начальник Разведкорпуса"
+};
+const divisionsEl=document.querySelector('#divisions');
+const ranksEl=document.querySelector('#ranks');
+let selectedDivision='Армия';
+let selectedRank=4;
+
+function makeTab(label,selected,onSelect){
+  const button=document.createElement('button');
+  button.type='button';
+  button.role='tab';
+  button.setAttribute('aria-selected',String(selected));
+  button.textContent=label;
+  button.addEventListener('click',onSelect);
+  return button;
 }
+
+function render(){
+  divisionsEl.replaceChildren();
+  Object.keys(divisions).forEach(name=>{
+    divisionsEl.append(makeTab(name,name===selectedDivision,()=>{
+      selectedDivision=name;
+      selectedRank=Math.min(4,divisions[name].length-1);
+      render();
+    }));
+  });
+
+  const ranks=divisions[selectedDivision];
+  const rankline=document.querySelector('#rankline');
+  rankline.replaceChildren();
+  ranks.forEach((rank,index)=>{
+    if(index){const separator=document.createElement('b');separator.setAttribute('aria-hidden','true');separator.textContent='›';rankline.append(separator)}
+    const item=document.createElement('span');item.textContent=rank;rankline.append(item);
+  });
+
+  ranksEl.replaceChildren();
+  ranks.forEach((rank,index)=>{
+    if(index<4||rank==='Паладин')return;
+    ranksEl.append(makeTab(rank,index===selectedRank,()=>{selectedRank=index;render()}));
+  });
+
+  const commander=ranks[selectedRank];
+  document.querySelector('#commander').textContent=commander;
+  document.querySelector('#commander-role').textContent=roleLabels[commander]??'Командир подразделения';
+  const info=document.querySelector('#rankinfo');
+  const subordinateList=document.querySelector('#subordinates');
+  info.replaceChildren();
+  subordinateList.replaceChildren();
+
+  if((selectedDivision==='Армия'||selectedDivision==='Инженеры')&&(commander==='Звёздный паладин'||commander==='Лорд-паладин')){
+    const empty=document.createElement('p');
+    empty.className='empty-note';
+    empty.textContent='Информация для этого звания будет добавлена позже.';
+    info.append(empty);
+    return;
+  }
+
+  const command=selectedDivision==='Армия'?armyCommand[selectedRank]:null;
+  const hint=command?.hint??rankHints[commander];
+  if(hint){
+    const details=document.createElement('details');
+    details.className='field-note';
+    const summary=document.createElement('summary');
+    summary.textContent='Полномочия и роль';
+    const text=document.createElement('p');
+    text.textContent=hint;
+    details.append(summary,text);
+    info.append(details);
+  }
+
+  let subordinateRanks=command?.ranks;
+  if(!subordinateRanks&&commander==='Старейшина'){
+    subordinateRanks=[...new Set(Object.values(divisions).flat())].filter(rank=>rank!=='Старейшина');
+  }
+  if(!subordinateRanks){
+    subordinateRanks=selectedRank===4?squads[selectedDivision]:ranks.slice(0,selectedRank).reverse();
+  }
+
+  subordinateRanks.forEach((rank,index)=>{
+    const item=document.createElement('li');
+    item.append(document.createTextNode(rank));
+    const note=command?.notes?.[index]??(commander==='Старейшина'?'Весь состав Круга Стали':selectedRank===4?`Состав взвода · позиция ${index+1}`:'Подчиняется по цепи командования');
+    if(note){const detail=document.createElement('small');detail.textContent=note;item.append(detail)}
+    subordinateList.append(item);
+  });
+}
+
 render();
 </script>
-</body></html>
+</body>
+</html>
