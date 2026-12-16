@@ -73,6 +73,8 @@ body{position:relative}
 </style>
 <link rel="stylesheet" href="./winter.css">
 <script type="module" src="./winter.js"></script>
+<link rel="stylesheet" href="./terminal.css">
+<script type="module" src="./terminal.js"></script>
 </head>
 <body>
 <canvas class="snowfall" aria-hidden="true"></canvas>
@@ -84,6 +86,10 @@ body{position:relative}
   <p>Звания, подчинённость и полномочия подразделений Круга Стали.</p>
 </header>
 <main>
+  <button id="sc-switch" aria-label="Информационный терминал" aria-haspopup="dialog" aria-controls="sc-terminal" aria-expanded="false">
+    <svg width="30" height="23" viewBox="0 0 30 23" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="2" y="2" width="26" height="18" rx="2"/><path d="m7 7 4 4-4 4m7-1h8"/></svg>
+    SC-T04 <span>Информационный терминал</span>
+  </button>
   <section aria-labelledby="division-heading">
     <h2 id="division-heading">Подразделение</h2>
     <div class="division-tabs" id="divisions" role="tablist" aria-label="Подразделения"></div>
@@ -313,5 +319,35 @@ function render(){
 
 render();
 </script>
+<dialog id="sc-terminal" aria-labelledby="sc-name">
+  <div class="sc-unit">
+    <svg class="sc-cables" viewBox="0 0 400 132" aria-hidden="true">
+      <defs>
+        <linearGradient id="hose"><stop stop-color="#090b0c"/><stop offset=".22" stop-color="#43494c"/><stop offset=".4" stop-color="#171b1d"/><stop offset=".7" stop-color="#070809"/><stop offset=".88" stop-color="#303539"/><stop offset="1" stop-color="#090b0c"/></linearGradient>
+        <path id="loop" d="M177 0C178 155 250 149 246 0"/>
+      </defs>
+      <g fill="none" stroke="url(#hose)">
+        <path d="M50 0C30 107 139 118 131 0M210 0C236 94 340 113 319 0" stroke-width="11"/>
+        <path d="M112 0C96 134 204 134 209 0M271 0C282 70 360 65 353 0" stroke-width="17"/>
+        <use href="#loop" stroke-width="34"/><use href="#loop" stroke="#90999a" opacity=".18" stroke-width="32" stroke-dasharray="1 3"/>
+      </g>
+    </svg>
+    <div class="sc-cover" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="sc-rail" aria-hidden="true"><b>SC-T04</b><i></i><span>STEEL CIRCLE SYSTEMS</span><i></i></div>
+    <div class="sc-screen">
+      <div class="sc-head"><img src="./steel_circle_logo.png" alt=""><strong id="sc-name">Информационный терминал</strong><span>Система активна</span><button class="sc-close" aria-label="Закрыть терминал">×</button></div>
+      <div class="sc-body">
+        <div class="sc-menu" role="tablist" aria-label="Разделы терминала" aria-orientation="vertical"></div>
+        <div id="sc-page" role="tabpanel" tabindex="0"></div>
+      </div>
+      <div class="sc-foot"><span>SC-OS v1.0</span><b>КРУГ СТАЛИ // SC-T04</b><time></time></div>
+      <div class="sc-boot" hidden aria-hidden="true"><strong>SC-OS v1.0<br>STEEL CIRCLE SYSTEMS</strong>
+        <div>Инициализация терминала</div><div>Проверка системных модулей</div><div>Подключение к базе данных</div><div>Загрузка информационных разделов</div>
+        <p>ДОБРО ПОЖАЛОВАТЬ В СИСТЕМУ КРУГА СТАЛИ.</p><i></i>
+      </div>
+    </div>
+    <div class="sc-base"><i></i><span>SYS</span><span>DATA</span><span>AUX</span><i></i><button class="sc-power" aria-label="Выключить терминал"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v10M7 5a9 9 0 1 0 10 0"/></svg></button></div>
+  </div>
+</dialog>
 </body>
 </html>

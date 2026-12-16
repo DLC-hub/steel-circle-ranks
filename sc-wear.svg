@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="216" height="130">
+ <filter id="wear"><feTurbulence baseFrequency=".48" numOctaves="2" stitchTiles="stitch"/></filter>
+ <path filter="url(#wear)" opacity=".24" d="M0 0h216v130H0z"/>
+ <path stroke="#dfd9ce" opacity=".45" stroke-width=".7" d="m15 8 18 7m-5-1 13 6m116 39 7-1M25 93l11-9m-3 8 3-3m137 23 12 3"/>
+</svg>
