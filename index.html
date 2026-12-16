@@ -55,6 +55,16 @@ footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--border)}
 .division-icon{flex:none;width:40px;text-align:center;font-size:26px;line-height:40px}
 @media(max-width:600px){header{padding:28px 18px}main{width:min(100% - 28px,1000px);padding-top:22px}.commander{padding:17px}.rankline{padding:12px}.division-tabs button{flex:1 1 auto}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+.snowfall{position:fixed;inset:0;overflow:hidden;pointer-events:none;user-select:none;z-index:10}
+.snowfall span{position:absolute;top:-20px;color:#effaff;line-height:1;animation:snowfall linear infinite}
+@keyframes snowfall{
+  0%{transform:translate(0,0)}
+  35%{transform:translate(var(--drift),35vh) rotate(45deg)}
+  70%{transform:translate(0,70vh) rotate(90deg)}
+  100%{transform:translate(var(--drift),calc(100vh + 30px)) rotate(135deg)}
+}
+@media(max-width:600px){.snowfall span:nth-child(n+15){display:none}}
+@media(prefers-reduced-motion:reduce){.snowfall{display:none}}
 </style>
 <style>
 header{background: url('./lights.svg') center top/340px 31px repeat-x,linear-gradient(#121d21aa,#160f144d)}
@@ -66,18 +76,36 @@ header .eyebrow:before,header .eyebrow:after{content:'✦';margin:0 12px;color:#
 .subordinates li.festive:after{left:40px;top:-6px}
 .commander-title.festive:after{width:53px;height:39px;left:-4px;top:-21px}
 body{position:relative}
-.holiday-tree{position:relative;width:min(90vw,390px);margin:-48px 3vw 0 auto;pointer-events:none;filter:drop-shadow(0 6px 9px #10090a88)}
+.holiday-tree{position:relative;width:min(54vw,350px);margin:0 3vw 0 auto;pointer-events:none;filter:drop-shadow(0 6px 9px #10090a88)}
+.holiday-tree .guard{position:absolute;right:55%;width:119%;bottom:1%;z-index:1}
 .holiday-tree img{display:block;width:100%;height:auto}
-.holiday-tree:after{content:'';position:absolute;left:1%;bottom:8%;width:30%;aspect-ratio:344/595;background:url('./bottle.svg') center/contain no-repeat;transform:rotate(-5deg)}
+.holiday-tree:after{content:'';position:absolute;left:72%;bottom:8%;width:26%;aspect-ratio:344/595;background:url('./bottle.svg') center/contain no-repeat;transform:rotate(-5deg)}
 .division-tabs button:last-child{position:relative;margin-right:65px}
 .division-tabs button:last-child:after{content:'';position:absolute;left:calc(100% - 9px);top:-6px;width:62px;height:76px;background:url('./cappy.svg') center/contain no-repeat;pointer-events:none;filter:drop-shadow(0 2px 3px #10090a88)}
 .division-tabs{padding-bottom:17px}
-@media(min-width:1340px){main{padding-bottom:0}footer{min-height:min(536px,66.31vw - 424px);margin-right:max(0px,930px - 50vw)}.holiday-tree{position:absolute;right:8px;bottom:0;width:min(400px,50vw - 320px);margin:0}}
-@media(min-width:1840px){footer{min-height:130px}}
+@media(min-width:1840px){.holiday-tree{position:absolute;right:8px;bottom:0;width:min(380px,28vw - 180px);margin:0}}
 @media(max-width:600px){header{padding-top:38px}.rankline span,.rank-tabs button{max-width:100%;overflow-wrap:anywhere}}
 </style>
 </head>
 <body>
+<div class="snowfall" aria-hidden="true"></div>
+<script>
+{
+  const layer = document.querySelector('.snowfall');
+  for(let i=0;i<32;i++){
+    const flake = document.createElement('span');
+    const duration = 12 + Math.random()*12;
+    flake.textContent = i%3 ? '•' : '❄︎';
+    flake.style.left = `${(i*61.8)%100}%`;
+    flake.style.fontSize = `${9 + Math.random()*8}px`;
+    flake.style.opacity = 0.3 + Math.random()*0.4;
+    flake.style.setProperty('--drift', `${Math.random()*80-40}px`);
+    flake.style.animationDuration = `${duration}s`;
+    flake.style.animationDelay = `${-Math.random()*duration}s`;
+    layer.append(flake);
+  }
+}
+</script>
 <header>
   <div class="eyebrow">Круг Стали</div>
   <h1>Цепь командования</h1>
@@ -117,7 +145,7 @@ body{position:relative}
     </div>
   </footer>
 </main>
-<div class="holiday-tree" aria-hidden="true"><img src="./winter-fir.webp" width="920" height="1300" alt=""></div>
+<div class="holiday-tree" aria-hidden="true"><img src="./winter-fir.webp" width="920" height="1300" alt=""><picture><source media="(prefers-reduced-motion: reduce)" srcset="./snow-guard.png"><img class="guard" src="./snow-guard.gif" width="392" height="272" loading="lazy" alt=""></picture></div>
 <script>
 const divisions={
   "Армия":["Послушник","Младший рыцарь","Младший рыцарь I класса","Рыцарь — капрал","Рыцарь — сержант","Рыцарь — лейтенант","Рыцарь — капитан","Рыцарь — Военачальник","Паладин","Звёздный паладин","Лорд-паладин","Паладин-генерал","Старейшина"],
