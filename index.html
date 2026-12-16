@@ -66,7 +66,12 @@ header .eyebrow:before,header .eyebrow:after{content:'✦';margin:0 12px;color:#
 .subordinates li.festive:after{left:40px;top:-6px}
 .commander-title.festive:after{width:53px;height:39px;left:-4px;top:-21px}
 body{position:relative}
-.holiday-tree{display:block;width:min(90vw,390px);height:auto;margin:-48px 3vw 0 auto;pointer-events:none;filter:drop-shadow(0 6px 9px #10090a88)}
+.holiday-tree{position:relative;width:min(90vw,390px);margin:-48px 3vw 0 auto;pointer-events:none;filter:drop-shadow(0 6px 9px #10090a88)}
+.holiday-tree img{display:block;width:100%;height:auto}
+.holiday-tree:after{content:'';position:absolute;left:1%;bottom:8%;width:30%;aspect-ratio:344/595;background:url('./bottle.svg') center/contain no-repeat;transform:rotate(-5deg)}
+.division-tabs button:last-child{position:relative;margin-right:65px}
+.division-tabs button:last-child:after{content:'';position:absolute;left:calc(100% - 9px);top:-6px;width:62px;height:76px;background:url('./cappy.svg') center/contain no-repeat;pointer-events:none;filter:drop-shadow(0 2px 3px #10090a88)}
+.division-tabs{padding-bottom:17px}
 @media(min-width:1340px){main{padding-bottom:0}footer{min-height:min(536px,66.31vw - 424px);margin-right:max(0px,930px - 50vw)}.holiday-tree{position:absolute;right:8px;bottom:0;width:min(400px,50vw - 320px);margin:0}}
 @media(min-width:1840px){footer{min-height:130px}}
 @media(max-width:600px){header{padding-top:38px}.rankline span,.rank-tabs button{max-width:100%;overflow-wrap:anywhere}}
@@ -112,7 +117,7 @@ body{position:relative}
     </div>
   </footer>
 </main>
-<img class="holiday-tree" src="./winter-fir.webp" width="920" height="1220" alt="">
+<div class="holiday-tree" aria-hidden="true"><img src="./winter-fir.webp" width="920" height="1300" alt=""></div>
 <script>
 const divisions={
   "Армия":["Послушник","Младший рыцарь","Младший рыцарь I класса","Рыцарь — капрал","Рыцарь — сержант","Рыцарь — лейтенант","Рыцарь — капитан","Рыцарь — Военачальник","Паладин","Звёздный паладин","Лорд-паладин","Паладин-генерал","Старейшина"],
