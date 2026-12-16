@@ -56,6 +56,20 @@ footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--border)}
 @media(max-width:600px){header{padding:28px 18px}main{width:min(100% - 28px,1000px);padding-top:22px}.commander{padding:17px}.rankline{padding:12px}.division-tabs button{flex:1 1 auto}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
 </style>
+<style>
+header{background: url('./lights.svg') center top/340px 31px repeat-x,linear-gradient(#121d21aa,#160f144d)}
+header .eyebrow{color:#f3c885}
+header .eyebrow:before,header .eyebrow:after{content:'✦';margin:0 12px;color:#ffe4ad}
+.festive{position:relative}
+.festive:after{content:'';position:absolute;top:-9px;left:5px;width:33px;height:24px;background:url('./hat.svg') center/contain no-repeat;pointer-events:none;filter:drop-shadow(0 2px 2px #15090a99)}
+.rank-tabs .festive:after{left:10px;top:-6px}
+.subordinates li.festive:after{left:40px;top:-6px}
+.commander-title.festive:after{width:53px;height:39px;left:-4px;top:-21px}
+body{position:relative}
+.holiday-tree{display:block;width:clamp(184px,45vw,240px);margin:-44px 14px 0 auto;pointer-events:none;filter:drop-shadow(0 3px 4px #10090a88)}
+@media(min-width:1340px){.holiday-tree{position:absolute;right:8px;bottom:6px;width:min(278px,50vw - 515px);margin:0}}
+@media(max-width:600px){header{padding-top:38px}.rankline span,.rank-tabs button{max-width:100%;overflow-wrap:anywhere}}
+</style>
 </head>
 <body>
 <header>
@@ -97,6 +111,7 @@ footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--border)}
     </div>
   </footer>
 </main>
+<img class="holiday-tree" src="./winter-tree.svg" alt="">
 <script>
 const divisions={
   "Армия":["Послушник","Младший рыцарь","Младший рыцарь I класса","Рыцарь — капрал","Рыцарь — сержант","Рыцарь — лейтенант","Рыцарь — капитан","Рыцарь — Военачальник","Паладин","Звёздный паладин","Лорд-паладин","Паладин-генерал","Старейшина"],
@@ -165,7 +180,16 @@ const ranksEl=document.querySelector('#ranks');
 let selectedDivision='Армия';
 let selectedRank=4;
 
+// Одна случайная пара на подразделение до перезагрузки страницы.
+const holidayRanks = {};
+for (const [division, ranks] of Object.entries(divisions)) {
+  const pool = [...ranks];
+  const pick = () => pool.splice(Math.floor(Math.random()*pool.length),1)[0];
+  holidayRanks[division] = new Set([pick(),pick()]);
+}
+
 function appendRank(container, rank){
+    container.classList.toggle('festive',holidayRanks[selectedDivision].has(rank));
     const asset = insigniaByRank[rank];
     if (asset) {
       const image = new Image();
@@ -217,6 +241,7 @@ function render(){
   });
 
   const commander=ranks[selectedRank];
+  document.querySelector('.commander-title').classList.toggle('festive',holidayRanks[selectedDivision].has(commander));
   document.querySelector('#commander').textContent=commander;
   const commanderInsignia=document.querySelector('#commander-insignia');
   const commanderAsset=insigniaByRank[commander];

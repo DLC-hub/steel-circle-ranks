@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 31">
+ <path d="M0 0Q85 31 170 0Q255 31 340 0" fill="none" stroke="#15201d" stroke-width="2"/>
+ <g id="bulb"><path stroke="#23201c" stroke-width="4" d="M0 0v5"/><ellipse cy="7" rx="3" ry="4"/><circle cy="7" r="8" opacity=".14"/></g>
+ <g fill="#ffd58a"><use href="#bulb" x="22" y="7"/><use href="#bulb" x="106" y="14"/><use href="#bulb" x="191" y="7"/><use href="#bulb" x="276" y="14"/></g>
+ <g fill="#e26959"><use href="#bulb" x="64" y="14"/><use href="#bulb" x="233" y="14"/></g>
+ <g fill="#72cebd"><use href="#bulb" x="148" y="7"/><use href="#bulb" x="318" y="7"/></g>
+</svg>
