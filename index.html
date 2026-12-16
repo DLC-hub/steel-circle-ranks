@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#171314">
 <meta name="description" content="Звания и структура командования Круга Стали: армия, разведкорпус и инженеры.">
 <title>Звания Круга Стали — цепь командования</title>
+<link rel="icon" type="image/png" href="./steel_circle_logo.png">
 <style>
 :root{color-scheme:dark;--bg:#171314;--surface:#211a1b;--surface-raised:#292122;--border:#493435;--text:#eee7e3;--muted:#b9aaa6;--accent:#bd827c;--accent-strong:#941c20;--line:#785052}
 *{box-sizing:border-box}
@@ -55,19 +56,9 @@ footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--border)}
 .division-icon{flex:none;width:40px;text-align:center;font-size:26px;line-height:40px}
 @media(max-width:600px){header{padding:28px 18px}main{width:min(100% - 28px,1000px);padding-top:22px}.commander{padding:17px}.rankline{padding:12px}.division-tabs button{flex:1 1 auto}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
-.snowfall{position:fixed;inset:0;overflow:hidden;pointer-events:none;user-select:none;z-index:10}
-.snowfall span{position:absolute;top:-20px;color:#effaff;line-height:1;animation:snowfall linear infinite}
-@keyframes snowfall{
-  0%{transform:translate(0,0)}
-  35%{transform:translate(var(--drift),35vh) rotate(45deg)}
-  70%{transform:translate(0,70vh) rotate(90deg)}
-  100%{transform:translate(var(--drift),calc(100vh + 30px)) rotate(135deg)}
-}
-@media(max-width:600px){.snowfall span:nth-child(n+15){display:none}}
-@media(prefers-reduced-motion:reduce){.snowfall{display:none}}
 </style>
 <style>
-header{background: url('./lights.svg') center top/340px 31px repeat-x,linear-gradient(#121d21aa,#160f144d)}
+header{background:linear-gradient(#121d21aa,#160f144d)}
 header .eyebrow{color:#f3c885}
 header .eyebrow:before,header .eyebrow:after{content:'✦';margin:0 12px;color:#ffe4ad}
 .festive{position:relative}
@@ -76,36 +67,17 @@ header .eyebrow:before,header .eyebrow:after{content:'✦';margin:0 12px;color:#
 .subordinates li.festive:after{left:40px;top:-6px}
 .commander-title.festive:after{width:53px;height:39px;left:-4px;top:-21px}
 body{position:relative}
-.holiday-tree{position:relative;width:min(54vw,350px);margin:0 3vw 0 auto;pointer-events:none;filter:drop-shadow(0 6px 9px #10090a88)}
-.holiday-tree .guard{position:absolute;right:55%;width:119%;bottom:1%;z-index:1}
-.holiday-tree img{display:block;width:100%;height:auto}
-.holiday-tree:after{content:'';position:absolute;left:72%;bottom:8%;width:26%;aspect-ratio:344/595;background:url('./bottle.svg') center/contain no-repeat;transform:rotate(-5deg)}
 .division-tabs button:last-child{position:relative;margin-right:65px}
-.division-tabs button:last-child:after{content:'';position:absolute;left:calc(100% - 9px);top:-6px;width:62px;height:76px;background:url('./cappy.svg') center/contain no-repeat;pointer-events:none;filter:drop-shadow(0 2px 3px #10090a88)}
 .division-tabs{padding-bottom:17px}
-@media(min-width:1840px){.holiday-tree{position:absolute;right:8px;bottom:0;width:min(380px,28vw - 180px);margin:0}}
 @media(max-width:600px){header{padding-top:38px}.rankline span,.rank-tabs button{max-width:100%;overflow-wrap:anywhere}}
 </style>
+<link rel="stylesheet" href="./winter.css">
+<script type="module" src="./winter.js"></script>
 </head>
 <body>
-<div class="snowfall" aria-hidden="true"></div>
-<script>
-{
-  const layer = document.querySelector('.snowfall');
-  for(let i=0;i<32;i++){
-    const flake = document.createElement('span');
-    const duration = 12 + Math.random()*12;
-    flake.textContent = i%3 ? '•' : '❄︎';
-    flake.style.left = `${(i*61.8)%100}%`;
-    flake.style.fontSize = `${9 + Math.random()*8}px`;
-    flake.style.opacity = 0.3 + Math.random()*0.4;
-    flake.style.setProperty('--drift', `${Math.random()*80-40}px`);
-    flake.style.animationDuration = `${duration}s`;
-    flake.style.animationDelay = `${-Math.random()*duration}s`;
-    layer.append(flake);
-  }
-}
-</script>
+<canvas class="snowfall" aria-hidden="true"></canvas>
+<div class="lights" aria-hidden="true"></div>
+<template id="mascot"><img class="cappy" src="./cappy.svg" alt=""></template>
 <header>
   <div class="eyebrow">Круг Стали</div>
   <h1>Цепь командования</h1>
@@ -145,7 +117,20 @@ body{position:relative}
     </div>
   </footer>
 </main>
-<div class="holiday-tree" aria-hidden="true"><img src="./winter-fir.webp" width="920" height="1300" alt=""><picture><source media="(prefers-reduced-motion: reduce)" srcset="./snow-guard.png"><img class="guard" src="./snow-guard.gif" width="392" height="272" loading="lazy" alt=""></picture></div>
+<div class="holiday-tree" aria-hidden="true">
+  <svg class="bank" viewBox="0 0 570 424">
+    <path fill="#a8b9ca" d="M6 391Q25 369 116 377T236 381Q280 365 359 381L544 397Q437 423 280 410C180 397 48 419 6 391"/>
+    <path fill="#e4eaf0" d="M6 390Q34 368 115 375T231 377Q254 370 320 375T465 396Q416 412 305 401C230 396 191 404 130 398Q33 406 6 390"/>
+    <path fill="#b7ccda" d="M149 393Q201 381 227 386T315 385Q282 399 149 393"/>
+  </svg>
+  <img class="fir" src="./winter-fir.webp" width="920" height="1300" alt="">
+  <picture class="bottle">
+    <source media="(prefers-reduced-motion: reduce)" srcset="./bottle-static.png">
+    <img src="./bottle.svg" alt="">
+  </picture>
+  <img class="guard" src="./snow-guard.png" alt="">
+  <canvas class="flurry" width="570" height="424"></canvas>
+</div>
 <script>
 const divisions={
   "Армия":["Послушник","Младший рыцарь","Младший рыцарь I класса","Рыцарь — капрал","Рыцарь — сержант","Рыцарь — лейтенант","Рыцарь — капитан","Рыцарь — Военачальник","Паладин","Звёздный паладин","Лорд-паладин","Паладин-генерал","Старейшина"],
@@ -259,6 +244,7 @@ function render(){
   });
 
   const ranks=divisions[selectedDivision];
+  divisionsEl.lastElementChild.append(document.querySelector('#mascot').content.cloneNode(true));
   const rankline=document.querySelector('#rankline');
   rankline.replaceChildren();
   ranks.forEach((rank,index)=>{
