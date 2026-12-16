@@ -66,8 +66,9 @@ header .eyebrow:before,header .eyebrow:after{content:'✦';margin:0 12px;color:#
 .subordinates li.festive:after{left:40px;top:-6px}
 .commander-title.festive:after{width:53px;height:39px;left:-4px;top:-21px}
 body{position:relative}
-.holiday-tree{display:block;width:clamp(184px,45vw,240px);margin:-44px 14px 0 auto;pointer-events:none;filter:drop-shadow(0 3px 4px #10090a88)}
-@media(min-width:1340px){.holiday-tree{position:absolute;right:8px;bottom:6px;width:min(278px,50vw - 515px);margin:0}}
+.holiday-tree{display:block;width:min(90vw,390px);height:auto;margin:-48px 3vw 0 auto;pointer-events:none;filter:drop-shadow(0 6px 9px #10090a88)}
+@media(min-width:1340px){main{padding-bottom:0}footer{min-height:min(536px,66.31vw - 424px);margin-right:max(0px,930px - 50vw)}.holiday-tree{position:absolute;right:8px;bottom:0;width:min(400px,50vw - 320px);margin:0}}
+@media(min-width:1840px){footer{min-height:130px}}
 @media(max-width:600px){header{padding-top:38px}.rankline span,.rank-tabs button{max-width:100%;overflow-wrap:anywhere}}
 </style>
 </head>
@@ -111,7 +112,7 @@ body{position:relative}
     </div>
   </footer>
 </main>
-<img class="holiday-tree" src="./winter-tree.svg" alt="">
+<img class="holiday-tree" src="./winter-fir.webp" width="920" height="1220" alt="">
 <script>
 const divisions={
   "Армия":["Послушник","Младший рыцарь","Младший рыцарь I класса","Рыцарь — капрал","Рыцарь — сержант","Рыцарь — лейтенант","Рыцарь — капитан","Рыцарь — Военачальник","Паладин","Звёздный паладин","Лорд-паладин","Паладин-генерал","Старейшина"],
