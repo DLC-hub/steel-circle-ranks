@@ -1,0 +1,10 @@
+{
+  "visible":true,"scale":1,"x":0,"y":0,"angle":0,
+  "brightness":1.08,"contrast":1,"saturation":1,"cold":0.33,"warm":0.32,"shadow":0.8,
+  "size":1,"dx":0,"dy":0,"turn":0,"glow":0.42,"shine":0.65,"tag":true,"sprig":true,
+  "cap":0.86,"shoulders":0.96,"powder":0.9,"frost":0.52,"dust":0.9,
+  "idle":true,"lift":1.4,"speed":1,"steam":true,"interval":9,"opacity":0.48,
+  "lamp":0.62,"swing":true,"interactive":true,
+  "cel":true,"outline":4.4,"specular":1,"optics":1,"depth":1,
+  "elbow":0,"bend":0,"armX":0,"armY":0,"gripX":0,"gripY":0
+}

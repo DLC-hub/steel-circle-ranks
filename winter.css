@@ -17,7 +17,9 @@ header{padding-top:45px}
 @media(prefers-reduced-motion:reduce){.lights *{animation:none!important}.snowfall{display:none}}
 
 /* Общая сетка 570 × 424. На средних экранах оставляем место справа от подвала. */
-body{--scene:min(96%,480px)}
+body{--scene:min(49%,480px)}
+.winter-scenes{display:flex;justify-content:space-between;align-items:flex-end}
+.gift-scene{width:calc(var(--scene)*.72);height:auto;margin-left:1%;margin-bottom:calc(var(--scene)*.014);pointer-events:none;user-select:none}
 .holiday-tree{position:relative;width:var(--scene);aspect-ratio:570/424;margin:0 1% 0 auto;user-select:none;isolation:isolate}
 .holiday-tree>*{position:absolute;pointer-events:none;height:auto}
 .bank,.flurry{inset:0;width:100%}
@@ -27,9 +29,10 @@ body{--scene:min(96%,480px)}
 .animated .guard{visibility:hidden}
 @media(min-width:1024px){
   body{--scene:clamp(300px,32vw - 48px,570px)}
-  .holiday-tree{position:absolute;bottom:0;right:0}
+  .winter-scenes{position:absolute;bottom:0;left:0;right:0;pointer-events:none}
+  .holiday-tree{pointer-events:auto}
   main{padding-bottom:0}
-  footer{min-height:calc(var(--scene)*.745);margin-right:max(0px, var(--scene) + 516px - 49vw)}
+  footer{min-height:calc(var(--scene)*.745);margin-inline:max(0px, var(--scene) + 516px - 49vw)}
 }
 @media(min-width:2220px){footer{min-height:140px}}
 .bottle img{display:block;width:100%}
