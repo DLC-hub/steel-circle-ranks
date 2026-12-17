@@ -19,7 +19,8 @@ html:has(#sc-terminal[open]){overflow:hidden}
 #sc-terminal button{font:inherit;color:inherit;min-height:0;border-radius:0;letter-spacing:inherit}
 #sc-terminal :focus-visible{outline:2px solid var(--amber);outline-offset:-3px}
 .sc-unit{position:relative;height:100%;transform-style:preserve-3d;transition:transform .3s ease-out;border-radius:11px;background:linear-gradient(128deg,#454949,#1b1d20 45%,#323436);box-shadow:inset 0 2px 2px #c6c6ba88,inset 0 -5px 5px #080808,0 12px #101113,0 15px 1px #060708,0 32px 60px #000e}
-.sc-unit:before,.sc-cover:before{position:absolute;inset:0;content:'';pointer-events:none;border-radius:inherit;background:url('./sc-wear.svg') repeat;opacity:.38}
+/* Патина на металле. Вырез по внутренней кромке оставляет стекло чистым. */
+.sc-unit:before{position:absolute;inset:0;content:'';pointer-events:none;border-radius:inherit;padding:var(--top) var(--rim) var(--base);background:url('./sc-wear.svg') center/420px 210px repeat;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;opacity:.64}
 .sc-cables{position:absolute;top:99%;width:min(43%,42dvh);left:50%;translate:-50% 0;transform-origin:top;animation:sc-swing 6s ease-in-out infinite alternate;filter:drop-shadow(3px 9px 5px #000b)}
 @keyframes sc-swing{from{rotate:-1.2deg}to{rotate:1.2deg}}
 .sc-cover{position:absolute;inset:-7px;transform:translateZ(16px);pointer-events:none}
@@ -111,7 +112,14 @@ html:has(#sc-terminal[open]){overflow:hidden}
 @media(max-height:540px) and (max-width:800px){.sc-menu{max-height:30dvh}}
 .sc-screen{transform:translateZ(0)}
 .sc-screen:after{transform:translateZ(2px)}
-.sc-cover:before{display:none}
+.sc-cover i{background:url('./sc-wear.svg') 0 0/310px 155px,linear-gradient(135deg,#d9c5a02b,transparent 24%),var(--metal)}
+.sc-cover i:nth-child(2){background-position:-145px -6px,0 0,0 0}
+.sc-cover i:nth-child(3){background-position:-54px -83px,0 0,0 0}
+.sc-cover i:nth-child(4){background-position:-242px -36px,0 0,0 0}
+/* Эмблема под текстом остаётся в центре окна чтения при прокрутке. */
+.sc-body{position:relative}
+.sc-body:before{content:'';position:absolute;inset:0 0 0 30%;pointer-events:none;background:#69c5cb;opacity:.095;mask:url('./steel_circle_logo.png') center/70% 84% no-repeat;mask-size:contain;margin:4%}
+@media(max-width:800px){.sc-body:before{grid-area:2/1;inset:0;margin:5%}}
 .sc-boot{pointer-events:none}
 .sc-head .sc-close{position:relative;z-index:4}
 @media(prefers-reduced-motion:reduce){#sc-terminal *,#sc-terminal *:before,#sc-terminal *:after,#sc-switch:before{animation:none!important;transition:none!important}}

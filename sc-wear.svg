@@ -1,5 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="216" height="130">
- <filter id="wear"><feTurbulence baseFrequency=".48" numOctaves="2" stitchTiles="stitch"/></filter>
- <path filter="url(#wear)" opacity=".24" d="M0 0h216v130H0z"/>
- <path stroke="#dfd9ce" opacity=".45" stroke-width=".7" d="m15 8 18 7m-5-1 13 6m116 39 7-1M25 93l11-9m-3 8 3-3m137 23 12 3"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 210" width="420" height="210">
+ <defs>
+  <filter id="wear"><feTurbulence baseFrequency=".62" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+  <radialGradient id="rub"><stop stop-color="#c3af8d" stop-opacity=".19"/><stop offset="1" stop-color="#726854" stop-opacity="0"/></radialGradient>
+  <path id="cuts" d="M7 39l36-26-28 22zm9 3 14-11-7 7zm26-16 10-8-8 7zM78 7l6 1 15 10-17-9zM11 136l20-13-14 11zm0 5 16-11-10 8zM180 25l44 7-32-4zm20 6 10 3-7-1zM255 79l38-18-26 14zm-3 6 16-8-7 5zM342 8l8 3 16 14-18-12zm15 18 9 6-6-3zM392 155l19-14-16 14zM135 178l18 7-14-4zm10-4 32 14-24-9zM46 194l44-14-35 13zM301 201l8-12-5 10z"/>
+ </defs>
+ <path fill="url(#rub)" d="M0 0h108v74H0zM205 45h165v60H205zM5 132h170v78H5z"/>
+ <path filter="url(#wear)" opacity=".33" d="M0 0h420v210H0z"/>
+ <use href="#cuts" fill="#080a0b" opacity=".8"/>
+ <use href="#cuts" y="1" fill="#e8dfca" opacity=".54"/>
+ <path fill="none" stroke="#d9cbb4" opacity=".58" stroke-width="1.6" stroke-dasharray="3 6 1 2 8 13 2 28" d="M4 2h110M2 7v93M186 207h130M369 3h46"/>
 </svg>

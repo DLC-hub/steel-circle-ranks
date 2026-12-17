@@ -10,7 +10,9 @@ const mouse = matchMedia('(hover: hover) and (pointer: fine)')
 
 // Скриншоты поместите в public/archive/. Для каждого файла добавьте объект:
 // {src:'./archive/имя.webp', title:'', date:'', description:''}
-const archive = []
+const archive = [
+  {src:'./archive/toaster.webp', title:'Можно оставить тостер?'}
+]
 // Журнал приказов: номер, название, дата, автор, адресат, текст и статус.
 // {number:'', title:'', date:'', author:'', recipient:'', text:'', status:''}
 const orders = []
@@ -60,8 +62,8 @@ function showSection(index){
       image.alt=file.title
       image.src=file.src
       zoom.onclick=()=>zoom.setAttribute('aria-expanded',String(zoom.getAttribute('aria-expanded')!=='true'))
-      add(card,'strong',`${file.date} · ${file.title}`)
-      add(card,'p',file.description)
+      add(card,'strong',[file.date,file.title].filter(Boolean).join(' · '))
+      if(file.description) add(card,'p',file.description)
     }
   }else if(index===3 && orders.length){
     for(const order of orders){
