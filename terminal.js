@@ -104,11 +104,28 @@ showSection(0)
 
 let hoverTimer, bootTimer, timer, leaveTimer, preview=false, started=false
 try { started=sessionStorage.getItem('sc-booted')==='yes' } catch {}
+
+// При наведении предпросмотр остаётся беззвучным.
+const sound = new Audio(new URL('./sc-start.mp3',import.meta.url).href)
+function playStartup(){
+  if(!terminal.open || document.hidden) return
+  sound.currentTime=0
+  sound.play().catch(()=>{}) // Браузер может запретить звук или прервать его при закрытии.
+}
+function pinPreview(){
+  if(!preview) return
+  preview=false
+  playStartup()
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden) sound.pause()})
+window.addEventListener('pagehide',()=>sound.pause())
+
 function updateTime(){ clock.textContent=new Date().toLocaleTimeString('ru-RU') }
 function start(){
   clearTimeout(hoverTimer)
   if(terminal.open) return
   terminal.showModal()
+  if(!preview) playStartup()
   launcher.setAttribute('aria-expanded','true')
   updateTime()
   timer=setInterval(updateTime,1000)
@@ -124,6 +141,7 @@ function resetTilt(){
   unit.style.removeProperty('--glint')
 }
 function stop(){
+  sound.pause()
   clearInterval(timer)
   clearTimeout(bootTimer)
   clearTimeout(leaveTimer)
@@ -147,15 +165,19 @@ launcher.onpointerenter=e=>{
 launcher.onpointerleave=()=>clearTimeout(hoverTimer)
 launcher.onclick=start
 unit.onpointerenter=()=>clearTimeout(leaveTimer)
-unit.onpointerdown=()=>{preview=false}
-terminal.onkeydown=()=>{preview=false}
+unit.onpointerdown=e=>{
+  if(e.button===0 && !e.target.closest('.sc-close,.sc-power')) pinPreview()
+}
+terminal.onkeydown=e=>{
+  if(e.key!=='Escape' && !e.target.closest('.sc-close,.sc-power')) pinPreview()
+}
 terminal.oncancel=e=>{e.preventDefault();stop()}
 terminal.querySelector('.sc-close').onclick=stop
 terminal.querySelector('.sc-power').onclick=stop
 terminal.onclick=e=>{
   if(e.target!==terminal) return
   if(preview && e.clientX>=switchRect.left && e.clientX<=switchRect.right && e.clientY>=switchRect.top && e.clientY<=switchRect.bottom){
-    preview=false
+    pinPreview()
     return
   }
   stop()

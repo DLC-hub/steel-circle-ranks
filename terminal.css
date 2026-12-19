@@ -1,14 +1,23 @@
 /* Выносной модуль. На узких экранах занимает собственную строку. */
 #sc-switch,#sc-terminal{font:14px/1.55 Consolas,'Lucida Console','Courier New',monospace;--metal:linear-gradient(155deg,#626668,#35383b 34%,#212529 68%,#494d50);--green:#94f9af}
-#sc-switch{position:relative;display:flex;align-items:center;gap:10px;padding:9px 14px;border:2px solid #191a1a;background:var(--metal);box-shadow:inset 0 1px #aaa8,0 4px #101010,0 6px 12px #0009;color:#e3d4b9;font-size:12px;letter-spacing:.06em}
-#sc-switch svg{color:#a4e5e7;background:#101d20}
+#sc-switch{position:relative;display:grid;grid-template-columns:46px auto;grid-template-rows:17px 13px;align-content:center;align-items:center;justify-items:center;width:131.90625px;height:45px;padding:0 9px;gap:0 7px;border:2px solid #191616;border-radius:6px;background:linear-gradient(145deg,#665f51,#393933 43%,#272725 76%,#49463f);box-shadow:inset 0 1px #dfc49988,inset 0 -2px #171411aa,0 3px #100e0e,0 6px 12px #0009;color:#f2ddae;letter-spacing:.06em;text-shadow:0 1px 2px #100b08}
+#sc-switch svg{grid-row:1/3;border-radius:20% / 26%;color:#a5ebc7;background:repeating-linear-gradient(#10241d33 0 1px,#0a141b33 1px 3px),radial-gradient(ellipse,#285543,#091d1a);box-shadow:0 0 0 2px #171612,0 2px 0 2px #bda78266,inset 0 0 5px #000;transition:color .2s,box-shadow .2s}
+#sc-switch b{font:700 11px/1 Arial,sans-serif;text-transform:uppercase}
+#sc-switch small{font:10px/1 Consolas,monospace;letter-spacing:.1em;color:#cfc3aa}
+#sc-switch:is(:hover,:focus-visible) svg{color:#d5ffe6;box-shadow:0 0 0 2px #171612,0 0 10px #77e1ac55,inset 0 0 8px #59eead33}
 #sc-switch:before,.sc-base span:before,.sc-head span:before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 7px #54ef88}
-#sc-switch:before{animation:sc-led 2.6s ease-in-out infinite alternate}
+#sc-switch:before{position:absolute;right:4px;top:4px;width:4px;height:4px;animation:sc-led 2.6s ease-in-out infinite alternate}
 @keyframes sc-led{to{opacity:.55}}
-#sc-switch span{position:absolute;z-index:2;left:100%;margin-left:8px;background:#191b1c;color:#dfebea;padding:6px 10px;visibility:hidden;white-space:nowrap}
+#sc-switch span{position:absolute;z-index:2;left:100%;top:50%;transform:translateY(-50%);margin-left:8px;background:#251c1c;color:#eadcc7;padding:7px 10px;border:1px solid #6d5044;border-left:3px solid #ad7161;font:13px/1.4 Georgia,serif;letter-spacing:0;visibility:hidden;white-space:nowrap;pointer-events:none}
 #sc-switch:is(:hover,:focus-visible) span{visibility:visible}
-@media(min-width:1190px){#sc-switch{position:fixed;top:36%;left:12px;flex-direction:column;padding:10px;gap:6px;z-index:2}#sc-switch:before{align-self:flex-end}}
-@media(max-width:460px){#sc-switch span{left:0;top:100%;margin:4px 0}}
+@media(min-width:1190px){
+  #sc-switch{position:fixed;top:36%;left:12px;grid-template-columns:1fr;grid-template-rows:15px 41px 20px;gap:0;padding:0;width:67.90625px;height:83.59375px;z-index:2}
+  #sc-switch svg{grid-row:2}
+  #sc-switch small{grid-row:1;font-size:9px}
+  #sc-switch:before{top:6px;right:6px}
+  #sc-switch:after{content:'';position:absolute;top:6px;left:5px;width:7px;height:5px;background:repeating-linear-gradient(90deg,#181715 0 1px,#887963 1px 2px)}
+}
+@media(max-width:460px){#sc-switch span{left:0;top:100%;transform:none;margin:4px 0}}
 
 /* Оптическая глубина: шасси, утопленный экран, стекло и накладные скобы. */
 html:has(#sc-terminal[open]){overflow:hidden}
